@@ -37,20 +37,21 @@ export default function ReportPage() {
   const [contactName, setContactName] = useState("");
   const [contactPhone, setContactPhone] = useState("");
   const [contactEmail, setContactEmail] = useState("");
+  const [modalMessage, setModalMessage] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!latitude || !longitude) {
-      alert("Please select a location on the map");
+      setModalMessage("Please select a location on the map.");
       return;
     }
     if (!urgency) {
-      alert("Please select urgency level");
+      setModalMessage("Please select an urgency level.");
       return;
     }
     if (!reportType) {
-      alert("Please select report type");
+      setModalMessage("Please select a report type.");
       return;
     }
 
@@ -75,10 +76,10 @@ export default function ReportPage() {
       if (res.ok) {
         router.push("/report/success");
       } else {
-        alert("Failed to submit report. Please try again.");
+        setModalMessage("Failed to submit report. Please try again.");
       }
     } catch {
-      alert("Failed to submit report. Please try again.");
+      setModalMessage("Failed to submit report. Please try again.");
     } finally {
       setSubmitting(false);
     }
@@ -200,6 +201,25 @@ export default function ReportPage() {
           </button>
         </form>
       </div>
+
+      {modalMessage && (
+        <div className="fixed inset-0 z-[10000] flex items-center justify-center">
+          <div
+            className="absolute inset-0 bg-black/50 z-[10000]"
+            onClick={() => setModalMessage(null)}
+          />
+          <div className="relative z-[10001] bg-white rounded-2xl shadow-xl p-6 w-full max-w-sm mx-4">
+            <h3 className="text-lg font-semibold text-gray-900 mb-2">Attention</h3>
+            <p className="text-sm text-gray-600 mb-6">{modalMessage}</p>
+            <button
+              onClick={() => setModalMessage(null)}
+              className="w-full px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition"
+            >
+              OK
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
