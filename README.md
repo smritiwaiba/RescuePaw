@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PawRescue
+
+A web application for reporting injured dogs so volunteers can locate and rescue them. Built with Next.js 16, Prisma, and NextAuth.
+
+## Features
+
+**Public**
+- Report injured dogs with photos, map location, urgency level, and description
+- Interactive map (Leaflet) for pinning exact location
+- Photo upload (up to 3 images)
+
+**Admin Panel** (`/admin`)
+- Credential-based login
+- Dashboard with report stats (total, pending, in progress, resolved)
+- View report details with photos, map, and contact info
+- Update report status and assign volunteers
+- Delete reports (with photo cleanup)
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router)
+- **Database:** SQLite via Prisma ORM
+- **Auth:** NextAuth v5 with credentials provider
+- **Styling:** Tailwind CSS v4
+- **Maps:** Leaflet / React-Leaflet
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+
+### Setup
 
 ```bash
+# Install dependencies
+npm install
+
+# Generate Prisma client and run migrations
+npx prisma generate
+npx prisma migrate dev
+
+# Seed the admin user
+npm run seed
+
+# Start dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create a `.env` file:
 
-## Learn More
+```
+DATABASE_URL="file:./dev.db"
+AUTH_SECRET="your-secret-here"
+```
 
-To learn more about Next.js, take a look at the following resources:
+### Default Admin Credentials
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Email:** `admin@pawrescue.org`
+- **Password:** `admin123`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+app/
+  page.tsx                  # Homepage
+  report/                   # Report submission form
+  admin/
+    login/                  # Admin login
+    page.tsx                # Admin dashboard
+    reports/[id]/           # Report detail + actions
+  api/
+    auth/                   # NextAuth route handler
+    reports/                # Reports CRUD API
+    upload/                 # Photo upload API
+components/                 # Shared UI components
+lib/
+  auth.ts                   # NextAuth config
+  prisma.ts                 # Prisma client
+prisma/
+  schema.prisma             # Database schema
+  seed.ts                   # Admin user seeder
+```
